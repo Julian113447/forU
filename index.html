@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sweetheart ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base mobile setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Hilangkan bayangan biru saat klik di HP */
+        }
+
+        body {
+            background-color: #fff0f3;
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Elemen Efek Sentuhan Jari */
+        .click-heart {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
+        }
+
+        /* Kartu Utama versi Mobile */
+        .mobile-card {
+            background: white;
+            width: 100%;
+            max-width: 360px; /* Ukuran pas untuk layar HP */
+            border-radius: 30px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            text-align: center;
+            border: 4px solid #ffccd5;
+            position: relative;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        /* Karakter / Icon animasi */
+        .avatar-area {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #594a4e;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Tombol Mobile Friendly */
+        .btn-touch {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            transition: background 0.2s;
+        }
+
+        .btn-touch:active {
+            background: #ff758f;
+            transform: scale(0.98);
+        }
+
+        /* Layout Tombol Pilihan */
+        .btn-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+        }
+
+        .choice-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background: #fff;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            /* Di HP, kita pakai transisi halus saat tombol berpindah */
+            transition: all 0.2s ease; 
+        }
+
+        /* Surat tulisan tangan di akhir */
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: #ff4d6d;
+            margin-top: 15px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KARTU 1 -->
+    <div class="mobile-card" id="step1">
+        <div class="avatar-area">📱</div>
+        <h1>Ada Pesan Masuk!</h1>
+        <p>Buka dokumen rahasia ini khusus buat kamu yang lagi megang HP sekarang.</p>
+        <button class="btn-touch" onclick="nextStep(1, 2)">Buka Pesan</button>
+    </div>
+
+    <!-- KARTU 2 -->
+    <div class="mobile-card hidden" id="step2">
+        <div class="avatar-area">🥺</div>
+        <h1>Pertanyaan Serius</h1>
+        <p>Sebelum lanjut, jawab jujur ya... Kamu kangen nggak sama aku sekarang?</p>
+        <div class="btn-grid" id="btnGrid">
+            <button class="choice-btn" id="yesBtn" onclick="nextStep(2, 3)">Kangen Banget!</button>
+            <button class="choice-btn" id="noBtn" onclick="moveNoButton()" ontouchstart="moveNoButton()">Nggak</button>
+        </div>
+    </div>
+
+    <!-- KARTU 3 -->
+    <div class="mobile-card hidden" id="step3">
+        <div class="avatar-area">💖</div>
+        <h1>I Knew It! 🥰</h1>
+        <p>Aku juga kangen banget sama kamu. Makasih ya udah bikin hari-hariku jadi lebih seru!</p>
+        <div class="handwritten">
+            "I love you today, tomorrow, and every single day."
+        </div>
+    </div>
+
+    <script>
+        // 1. Efek Ketukan Layar (Love Burst) - Sangat memuaskan di HP
+        document.body.addEventListener('click', function(e) {
+            // Abaikan jika yang diklik adalah tombol "Nggak" agar tidak memicu bug posisi
+            if(e.target.id === 'noBtn') return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('click-heart');
+            heart.innerHTML = ['❤️', '💖', '✨', '🥰'][Math.floor(Math.random() * 4)];
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 800);
+        });
+
+        // 2. Fungsi Pindah Halaman
+        function nextStep(current, next) {
+            document.getElementById(`step${current}`).classList.add('hidden');
+            const nextCard = document.getElementById(`step${next}`);
+            nextCard.classList.remove('hidden');
+        }
+
+        // 3. Mekanisme Tombol "Nggak" Kabur Khusus Layar Sentuh HP
+        let dodgeCount = 0;
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const card = document.getElementById('step2');
+            
+            // Mengambil batas ukuran kartu agar tombol tidak kabur keluar dari kotak putih
+            const padding = 30;
+            const maxX = card.clientWidth - noBtn.clientWidth - padding;
+            const maxY = card.clientHeight - noBtn.clientHeight - padding;
+            
+            // Hitung posisi acak baru
+            const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
+            const randomY = Math.floor(Math.random() * maxY) - (maxY / 2) + 50; // sedikit offset ke bawah grid
+            
+            // Mengubah posisi tombol menjadi absolut/ditranslasikan
+            noBtn.style.position = 'absolute';
+            noBtn.style.zIndex = '999';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            dodgeCount++;
+            
+            // Jikalau pacarmu sudah menyerah karena di HP lebih susah ngejar tombol, 
+            // setelah 5 kali coba, tombol "Nggak" akan otomatis berubah jadi sayang! haha
+            if(dodgeCount >= 5) {
+                noBtn.innerHTML = "Iya deh, Kangen! 😂";
+                noBtn.style.background = "#ff4d6d";
+                noBtn.style.color = "white";
+                noBtn.onclick = function() { nextStep(2, 3); };
+                noBtn.ontouchstart = function() { nextStep(2, 3); };
+            }
+        }
+    </script>
+</body>
+</html>
